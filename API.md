@@ -1,4 +1,4 @@
-## Authentication
+## Endpoint: /authenticate
 
 ### Scheme: Basic
 
@@ -978,7 +978,7 @@ List all users in the zone.
 _HTTP Method:_ GET
 
 _Parameters:_
-- None
+- op
 
 _Command:_
 ```bash
@@ -1094,7 +1094,7 @@ _Returns:_
     "irods_response": {
         "error_code": 0
     },
-    "is_member": boolean
+    "is_member": <boolean>
 }
 ```
 
@@ -1130,7 +1130,7 @@ _Returns:_
 }
 ```
 
-## Zones
+## Endpoint: /zones
 
 ### Operation: report
 
