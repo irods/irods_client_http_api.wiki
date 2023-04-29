@@ -710,7 +710,425 @@ _Returns:_
 
 ## Users and Groups
 
+### Operation: create_user
 
+Create a new user.
+
+_HTTP Method:_ POST
+
+_Parameters:_
+- op
+- name
+- zone
+- user-type
+- remote-user (TODO: see #31)
+
+_Command:_
+```bash
+curl -G -H 'Authorization: Bearer <token>' http://localhost:<port>/irods-http/<version>/users-groups \
+    --data-urlencode 'op=create' \
+    --data-urlencode 'name=alice' \
+    --data-urlencode 'zone=tempZone' \
+    --data-urlencode 'user-type=groupadmin'
+```
+
+_Returns:_
+```json
+{
+}
+```
+
+### Operation: remove_user
+
+Remove a user.
+
+_HTTP Method:_ POST
+
+_Parameters:_
+- op
+- name
+- zone
+
+_Command:_
+```bash
+curl -G -H 'Authorization: Bearer <token>' http://localhost:<port>/irods-http/<version>/users-groups \
+    --data-urlencode 'op=remove' \
+    --data-urlencode 'name=alice' \
+    --data-urlencode 'zone=tempZone'
+```
+
+_Returns:_
+```json
+{
+}
+```
+
+### Operation: set_password
+
+Change a user's password.
+
+_HTTP Method:_ POST
+
+_Parameters:_
+- op
+- name
+- zone
+- password
+
+_Command:_
+```bash
+curl -G -H 'Authorization: Bearer <token>' http://localhost:<port>/irods-http/<version>/users-groups \
+    --data-urlencode 'op=set_password' \
+    --data-urlencode 'name=alice' \
+    --data-urlencode 'zone=tempZone' \
+    --data-urlencode 'password=<string>'
+```
+
+_Returns:_
+```json
+{
+}
+```
+
+### Operation: set_user_type
+
+Change a user's type.
+
+_HTTP Method:_ POST
+
+_Parameters:_
+- op
+- name
+- zone
+- user-type
+
+_Command:_
+```bash
+curl -G -H 'Authorization: Bearer <token>' http://localhost:<port>/irods-http/<version>/users-groups \
+    --data-urlencode 'op=set_user_type' \
+    --data-urlencode 'name=alice' \
+    --data-urlencode 'zone=tempZone' \
+    --data-urlencode 'user-type=rodsuser'
+```
+
+_Returns:_
+```json
+{
+}
+```
+
+### Operation: add_user_auth
+
+_Status:_ Not implemented
+
+Add a new form of iRODS authentication for a user.
+
+_HTTP Method:_ POST
+
+_Parameters:_
+- op
+- name
+- zone
+- auth-info
+
+_Command:_
+```bash
+curl -G -H 'Authorization: Bearer <token>' http://localhost:<port>/irods-http/<version>/users-groups \
+    --data-urlencode 'op=add_user_auth' \
+    --data-urlencode 'name=alice' \
+    --data-urlencode 'zone=tempZone' \
+    --data-urlencode 'auth-info=<string>'
+```
+
+_Returns:_
+```json
+{
+}
+```
+
+### Operation: remove_user_auth
+
+_Status:_ Not implemented
+
+Removes a form of iRODS authentication for a user.
+
+_HTTP Method:_ POST
+
+_Parameters:_
+- op
+- name
+- zone
+- auth-info
+
+_Command:_
+```bash
+curl -G -H 'Authorization: Bearer <token>' http://localhost:<port>/irods-http/<version>/users-groups \
+    --data-urlencode 'op=remove_user_auth' \
+    --data-urlencode 'name=alice' \
+    --data-urlencode 'zone=tempZone' \
+    --data-urlencode 'auth-info=<string>'
+```
+
+_Returns:_
+```json
+{
+}
+```
+
+### Operation: create_group
+
+Create a new group.
+
+_HTTP Method:_ POST
+
+_Parameters:_
+- op
+- name
+
+_Command:_
+```bash
+curl -G -H 'Authorization: Bearer <token>' http://localhost:<port>/irods-http/<version>/users-groups \
+    --data-urlencode 'op=create_group' \
+    --data-urlencode 'name=lab1'
+```
+
+_Returns:_
+```json
+{
+}
+```
+
+### Operation: remove_group
+
+Remove a group.
+
+_HTTP Method:_ POST
+
+_Parameters:_
+- op
+- name
+
+_Command:_
+```bash
+curl -G -H 'Authorization: Bearer <token>' http://localhost:<port>/irods-http/<version>/users-groups \
+    --data-urlencode 'op=remove_group' \
+    --data-urlencode 'name=lab1'
+```
+
+_Returns:_
+```json
+{
+}
+```
+
+### Operation: add_to_group
+
+Add a user to a group.
+
+_HTTP Method:_ POST
+
+_Parameters:_
+- op
+- group
+- user
+
+_Command:_
+```bash
+curl -G -H 'Authorization: Bearer <token>' http://localhost:<port>/irods-http/<version>/users-groups \
+    --data-urlencode 'op=add_to_group' \
+    --data-urlencode 'group=lab1' \
+    --data-urlencode 'user=alice'
+```
+
+_Returns:_
+```json
+{
+}
+```
+
+### Operation: remove_from_group
+
+Remove a user from a group.
+
+_HTTP Method:_ POST
+
+_Parameters:_
+- op
+- group
+- user
+
+_Command:_
+```bash
+curl -G -H 'Authorization: Bearer <token>' http://localhost:<port>/irods-http/<version>/users-groups \
+    --data-urlencode 'op=remove_from_group' \
+    --data-urlencode 'group=lab1' \
+    --data-urlencode 'user=alice'
+```
+
+_Returns:_
+```json
+{
+}
+```
+
+### Operation: users
+
+List all users in the zone.
+
+_HTTP Method:_ GET
+
+_Parameters:_
+- None
+
+_Command:_
+```bash
+curl -G -H 'Authorization: Bearer <token>' http://localhost:<port>/irods-http/<version>/users-groups \
+    --data-urlencode 'op=users'
+```
+
+_Returns:_
+```json
+{
+    "irods_response": {
+        "error_code": 0
+    },
+    "users": [
+        {
+            "name": "alice",
+            "zone": "tempZone"
+        }
+    ]
+}
+```
+
+### Operation: groups
+
+List all groups in the zone.
+
+_HTTP Method:_ GET
+
+_Parameters:_
+- op
+
+_Command:_
+```bash
+curl -G -H 'Authorization: Bearer <token>' http://localhost:<port>/irods-http/<version>/users-groups \
+    --data-urlencode 'op=groups'
+```
+
+_Returns:_
+```json
+{
+    "irods_response": {
+        "error_code": 0
+    },
+    "users": [
+        "group1",
+        "group2",
+        "...",
+        "groupN"
+    ]
+}
+```
+
+### Operation: members
+
+_Status:_: Not implemented
+
+List all users in a group.
+
+_HTTP Method:_ GET
+
+_Parameters:_
+- op
+- group
+
+_Command:_
+```bash
+curl -G -H 'Authorization: Bearer <token>' http://localhost:<port>/irods-http/<version>/users-groups \
+    --data-urlencode 'op=users' \
+    --data-urlencode 'group=<string>'
+```
+
+_Returns:_
+```
+{
+    "irods_response": {
+        "error_code": 0
+    },
+    "users": [
+        {
+            "name": "user1",
+            "zone": "tempZone"
+        },
+        {
+            "name": "user2",
+            "zone": "tempZone"
+        }
+    ]
+}
+```
+
+### Operation: is_member_of_group
+
+_Status:_ Not implemented
+
+Returns whether a user is a member of a group.
+
+_HTTP Method:_ GET
+
+_Parameters:_
+- op
+- user
+
+_Command:_
+```bash
+curl -G -H 'Authorization: Bearer <token>' http://localhost:<port>/irods-http/<version>/users-groups \
+    --data-urlencode 'op=is_member_of_group' \
+    --data-urlencode 'user=alice'
+```
+
+_Returns:_
+```
+{
+    "irods_response": {
+        "error_code": 0
+    },
+    "is_member": boolean
+}
+```
+
+### Operation: stat
+
+Returns information about a user or group.
+
+_HTTP Method:_ GET
+
+_Parameters:_
+- op
+- name
+- zone
+
+_Command:_
+```bash
+curl -G -H 'Authorization: Bearer <token>' http://localhost:<port>/irods-http/<version>/users-groups \
+    --data-urlencode 'op=stat' \
+    --data-urlencode 'name=alice' \
+    --data-urlencode 'zone=otherZone'
+```
+
+_Returns:_
+```
+{
+    "irods_response": {
+        "error_code": 0
+    },
+    "exists": <boolean>,
+    "id": <integer>,
+    "local_unique_name": <string>,
+    "type": <string>
+}
+```
 
 ## Zones
 
