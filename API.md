@@ -1,4 +1,4 @@
-## Endpoint: /authenticate
+## Authentication
 
 ### Scheme: Basic
 
@@ -1130,7 +1130,7 @@ _Returns:_
 }
 ```
 
-## Endpoint: /zones
+## Zones
 
 ### Operation: report
 
