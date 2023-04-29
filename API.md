@@ -515,6 +515,8 @@ _Returns:_
 
 ## Metadata
 
+### Operation: atomic_execute
+
 Atomically applies several metadata operations in sequence on a single iRODS entity.
 
 If an error occurs, all metadata operations are rolled back.
@@ -527,7 +529,7 @@ _Parameters:_
 
 _Command:_
 ```bash
-curl -G -H 'Authorization: Bearer <token>' http://localhost:<port>/irods-http/<version>/metadata \
+curl -H 'Authorization: Bearer <token>' http://localhost:<port>/irods-http/<version>/metadata \
     --data-urlencode 'op=atomic_execute' \
     --data-urlencode 'json=<json_input>'
 ```
