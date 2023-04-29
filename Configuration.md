@@ -1,5 +1,7 @@
 The JSON structure below represents the default configuration.
 
+Configuration values wrapped in angle brackets (e.g. `"<string>"`) MUST be defined by the person running the application.
+
 You are free to only define the options you want to override.
 
 _Keep in mind that the comments are there for explanatory purposes and MUST NOT be included in your configuration. Failing to follow this requirement will result in the server failing to start up._
@@ -54,7 +56,7 @@ _Keep in mind that the comments are there for explanatory purposes and MUST NOT 
     // Defines iRODS connection information.
     "irods_client": {
         // The hostname or IP of the target iRODS server.
-        "host": "<host>",
+        "host": "<string>",
 
         // The port of the target iRODS server.
         "port": 1247,
@@ -65,8 +67,8 @@ _Keep in mind that the comments are there for explanatory purposes and MUST NOT 
         // The credentials for the rodsadmin user that will act as a proxy
         // for all authenticated users.
         "proxy_rodsadmin": {
-            "username": "<username>",
-            "password": "<password>"
+            "username": "<string>",
+            "password": "<string>"
         },
 
         // Defines options for the connection pool.
