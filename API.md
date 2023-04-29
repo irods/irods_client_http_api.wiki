@@ -725,7 +725,7 @@ _Parameters:_
 
 _Command:_
 ```bash
-curl -G -H 'Authorization: Bearer <token>' http://localhost:<port>/irods-http/<version>/users-groups \
+curl -H 'Authorization: Bearer <token>' http://localhost:<port>/irods-http/<version>/users-groups \
     --data-urlencode 'op=create' \
     --data-urlencode 'name=alice' \
     --data-urlencode 'zone=tempZone' \
@@ -751,7 +751,7 @@ _Parameters:_
 
 _Command:_
 ```bash
-curl -G -H 'Authorization: Bearer <token>' http://localhost:<port>/irods-http/<version>/users-groups \
+curl -H 'Authorization: Bearer <token>' http://localhost:<port>/irods-http/<version>/users-groups \
     --data-urlencode 'op=remove' \
     --data-urlencode 'name=alice' \
     --data-urlencode 'zone=tempZone'
@@ -777,7 +777,7 @@ _Parameters:_
 
 _Command:_
 ```bash
-curl -G -H 'Authorization: Bearer <token>' http://localhost:<port>/irods-http/<version>/users-groups \
+curl -H 'Authorization: Bearer <token>' http://localhost:<port>/irods-http/<version>/users-groups \
     --data-urlencode 'op=set_password' \
     --data-urlencode 'name=alice' \
     --data-urlencode 'zone=tempZone' \
@@ -804,7 +804,7 @@ _Parameters:_
 
 _Command:_
 ```bash
-curl -G -H 'Authorization: Bearer <token>' http://localhost:<port>/irods-http/<version>/users-groups \
+curl -H 'Authorization: Bearer <token>' http://localhost:<port>/irods-http/<version>/users-groups \
     --data-urlencode 'op=set_user_type' \
     --data-urlencode 'name=alice' \
     --data-urlencode 'zone=tempZone' \
@@ -833,7 +833,7 @@ _Parameters:_
 
 _Command:_
 ```bash
-curl -G -H 'Authorization: Bearer <token>' http://localhost:<port>/irods-http/<version>/users-groups \
+curl -H 'Authorization: Bearer <token>' http://localhost:<port>/irods-http/<version>/users-groups \
     --data-urlencode 'op=add_user_auth' \
     --data-urlencode 'name=alice' \
     --data-urlencode 'zone=tempZone' \
@@ -862,7 +862,7 @@ _Parameters:_
 
 _Command:_
 ```bash
-curl -G -H 'Authorization: Bearer <token>' http://localhost:<port>/irods-http/<version>/users-groups \
+curl -H 'Authorization: Bearer <token>' http://localhost:<port>/irods-http/<version>/users-groups \
     --data-urlencode 'op=remove_user_auth' \
     --data-urlencode 'name=alice' \
     --data-urlencode 'zone=tempZone' \
@@ -887,7 +887,7 @@ _Parameters:_
 
 _Command:_
 ```bash
-curl -G -H 'Authorization: Bearer <token>' http://localhost:<port>/irods-http/<version>/users-groups \
+curl -H 'Authorization: Bearer <token>' http://localhost:<port>/irods-http/<version>/users-groups \
     --data-urlencode 'op=create_group' \
     --data-urlencode 'name=lab1'
 ```
@@ -910,7 +910,7 @@ _Parameters:_
 
 _Command:_
 ```bash
-curl -G -H 'Authorization: Bearer <token>' http://localhost:<port>/irods-http/<version>/users-groups \
+curl -H 'Authorization: Bearer <token>' http://localhost:<port>/irods-http/<version>/users-groups \
     --data-urlencode 'op=remove_group' \
     --data-urlencode 'name=lab1'
 ```
@@ -934,7 +934,7 @@ _Parameters:_
 
 _Command:_
 ```bash
-curl -G -H 'Authorization: Bearer <token>' http://localhost:<port>/irods-http/<version>/users-groups \
+curl -H 'Authorization: Bearer <token>' http://localhost:<port>/irods-http/<version>/users-groups \
     --data-urlencode 'op=add_to_group' \
     --data-urlencode 'group=lab1' \
     --data-urlencode 'user=alice'
@@ -959,7 +959,7 @@ _Parameters:_
 
 _Command:_
 ```bash
-curl -G -H 'Authorization: Bearer <token>' http://localhost:<port>/irods-http/<version>/users-groups \
+curl -H 'Authorization: Bearer <token>' http://localhost:<port>/irods-http/<version>/users-groups \
     --data-urlencode 'op=remove_from_group' \
     --data-urlencode 'group=lab1' \
     --data-urlencode 'user=alice'
