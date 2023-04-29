@@ -236,33 +236,6 @@ _Returns:_
 }
 ```
 
-### Operation: read
-
-Returns the contents of a data object.
-
-_HTTP Method:_ GET
-
-_Parameters:_
-- op
-- lpath
-- offset
-- count
-
-_Command:_
-```bash
-curl -G -H 'Authorization: Bearer <token>' http://localhost:<port>/irods-http/<version>/data-objects \
-    --data-urlencode 'op=read' \
-    --data-urlencode 'lpath=</path/to/data_object>' \
-    --data-urlencode 'offset=<integer>' \
-    --data-urlencode 'count=<integer>' \
-```
-
-_Returns:_
-```json
-{
-}
-```
-
 ### Operation: set_permission
 
 Sets the permission of a user or group on a data object.
@@ -372,7 +345,7 @@ _Returns:_
 
 ### Operation: read
 
-Reads the contents of a data object.
+Returns the contents of a data object.
 
 _HTTP Method:_ GET
 
