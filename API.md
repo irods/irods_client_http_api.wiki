@@ -553,7 +553,184 @@ _Returns:_
 
 ## Resources
 
+### Operation: create
 
+Create a new resource.
+
+_HTTP Method:_ POST
+
+_Parameters:_
+- op
+- name
+- type
+- host
+- vault-path
+- context
+
+_Command:_
+```bash
+curl -H 'Authorization: Bearer <token>' http://localhost:<port>/irods-http/<version>/resources \
+    --data-urlencode 'op=create' \
+    --data-urlencode 'name=ufs0' \
+    --data-urlencode 'type=unixfilesystem' \
+    --data-urlencode 'host=example.org' \
+    --data-urlencode 'vault-path=/tmp/ufs0_vault'
+```
+
+_Returns:_
+```json
+{
+}
+```
+
+### Operation: remove
+
+Remove a resource.
+
+_HTTP Method:_ POST
+
+_Parameters:_
+- op
+- name
+
+_Command:_
+```bash
+curl -H 'Authorization: Bearer <token>' http://localhost:<port>/irods-http/<version>/resources \
+    --data-urlencode 'op=remove' \
+    --data-urlencode 'name=ufs0'
+```
+
+_Returns:_
+```json
+{
+}
+```
+
+### Operation: modify
+
+_Status:_ Not implemented
+
+Modify properties of a resource.
+
+_HTTP Method:_ POST
+
+_Parameters:_
+- op
+- name
+- property
+- value
+
+_Command:_
+```bash
+curl -H 'Authorization: Bearer <token>' http://localhost:<port>/irods-http/<version>/resources \
+    --data-urlencode 'op=modify' \
+    --data-urlencode 'name=ufs0' \
+    --data-urlencode 'property=type' \
+    --data-urlencode 'value=replication'
+```
+
+_Returns:_
+```json
+{
+}
+```
+
+### Operation: add_child
+
+Make resource a child of another resource.
+
+_HTTP Method:_ POST
+
+_Parameters:_
+- op
+- parent-name
+- child-name
+- context
+
+_Command:_
+```bash
+curl -H 'Authorization: Bearer <token>' http://localhost:<port>/irods-http/<version>/resources \
+    --data-urlencode 'op=add_child' \
+    --data-urlencode 'parent-name=repl_resc' \
+    --data-urlencode 'child-name=ufs0'
+```
+
+_Returns:_
+```json
+{
+}
+```
+
+### Operation: remove_child
+
+Sever the parent-child relationship between two resources.
+
+_HTTP Method:_ POST
+
+_Parameters:_
+- op
+- parent-name
+- child-name
+
+_Command:_
+```bash
+curl -H 'Authorization: Bearer <token>' http://localhost:<port>/irods-http/<version>/resources \
+    --data-urlencode 'op=remove_child' \
+    --data-urlencode 'parent-name=repl_resc' \
+    --data-urlencode 'child-name=ufs0'
+```
+
+_Returns:_
+```json
+{
+}
+```
+
+### Operation: rebalance
+
+Rebalance a resource hierarchy.
+
+_HTTP Method:_ POST
+
+_Parameters:_
+- op
+- name
+
+_Command:_
+```bash
+curl -H 'Authorization: Bearer <token>' http://localhost:<port>/irods-http/<version>/resources \
+    --data-urlencode 'op=rebalance' \
+    --data-urlencode 'name=repl_resc'
+```
+
+_Returns:_
+```json
+{
+}
+```
+
+### Operation: stat
+
+Returns information about a resource.
+
+_HTTP Method:_ POST
+
+_Parameters:_
+- op
+- name
+
+_Command:_
+```bash
+curl -G -H 'Authorization: Bearer <token>' http://localhost:<port>/irods-http/<version>/resources \
+    --data-urlencode 'op=stat' \
+    --data-urlencode 'name=ufs0'
+```
+
+_Returns:_
+```json
+{
+}
+```
 
 ## Rules
 
