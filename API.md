@@ -1,4 +1,4 @@
-## Authentication
+## Authentication Operations
 
 ### Scheme: Basic
 
@@ -13,9 +13,9 @@ _Returns:_ A string representing a bearer token that can be used to carry out op
 
 Coming soon ...
 
-## Collections
+## Collections Operations
 
-### Operation: create
+### create
 
 Creates a new collection.
 
@@ -38,7 +38,7 @@ _Returns:_
 }
 ```
 
-### Operation: remove
+### remove
 
 Removes a collection.
 
@@ -61,7 +61,7 @@ _Returns:_
 }
 ```
 
-### Operation: stat
+### stat
 
 Returns information about a collection.
 
@@ -84,7 +84,7 @@ _Returns:_
 }
 ```
 
-### Operation: list
+### list
 
 Returns the contents of a collection.
 
@@ -109,7 +109,7 @@ _Returns:_
 }
 ```
 
-### Operation: set_permission
+### set_permission
 
 Sets the permission of a user or group on a collection.
 
@@ -136,7 +136,7 @@ _Returns:_
 }
 ```
 
-### Operation: rename
+### rename
 
 Renames or moves a collection.
 
@@ -161,9 +161,9 @@ _Returns:_
 }
 ```
 
-## Data Objects
+## Data Objects Operations
 
-### Operation: touch
+### touch
 
 Updates the mtime of an existing data object or creates a new data object if it does not exist.
 
@@ -186,7 +186,7 @@ _Returns:_
 }
 ```
 
-### Operation: remove
+### remove
 
 Removes a data object.
 
@@ -213,7 +213,7 @@ _Returns:_
 }
 ```
 
-### Operation: stat
+### stat
 
 Returns information about a data object.
 
@@ -236,7 +236,7 @@ _Returns:_
 }
 ```
 
-### Operation: set_permission
+### set_permission
 
 Sets the permission of a user or group on a data object.
 
@@ -263,7 +263,7 @@ _Returns:_
 }
 ```
 
-### Operation: rename
+### rename
 
 Renames or moves a data object.
 
@@ -288,7 +288,7 @@ _Returns:_
 }
 ```
 
-### Operation: replicate
+### replicate
 
 Replicates an existing replica from one resource to another resource.
 
@@ -317,7 +317,7 @@ _Returns:_
 }
 ```
 
-### Operation: trim
+### trim
 
 Trims an existing replica.
 
@@ -343,7 +343,7 @@ _Returns:_
 }
 ```
 
-### Operation: read
+### read
 
 Returns the contents of a data object.
 
@@ -372,11 +372,11 @@ _Returns:_
 }
 ```
 
-### Operation: write
+### write
 
 Writes bytes to a data object.
 
-To write to a data object in parallel, see [Operation: parallel-write-init](#operation-parallel-write-init).
+To write to a data object in parallel, see [parallel-write-init](#operation-parallel-write-init).
 
 _HTTP Method:_ POST
 
@@ -406,7 +406,7 @@ _Returns:_
 }
 ```
 
-### Operation: parallel-write-init
+### parallel-write-init
 
 Initializes server-side state used for writing to a data object in parallel.
 
@@ -436,7 +436,7 @@ _Returns:_
 }
 ```
 
-### Operation: parallel-write-shutdown
+### parallel-write-shutdown
 
 Instructs the server to shutdown and release any resources used for parallel write operations.
 
@@ -461,7 +461,7 @@ _Returns:_
 }
 ```
 
-## Information
+## Information Operations
 
 Returns general information about the iRODS HTTP API server.
 
@@ -486,9 +486,9 @@ _Returns:_
 }
 ```
 
-## Metadata
+## Metadata Operations
 
-### Operation: atomic_execute
+### atomic_execute
 
 Atomically applies several metadata operations in sequence on a single iRODS entity.
 
@@ -517,9 +517,9 @@ _Returns:_
 }
 ```
 
-## Query
+## Query Operations
 
-### Operation: query
+### query
 
 Runs the user provided GenQuery string and returns the results.
 
@@ -551,9 +551,9 @@ _Returns:_
 }
 ```
 
-## Resources
+## Resources Operations
 
-### Operation: create
+### create
 
 Create a new resource.
 
@@ -583,7 +583,7 @@ _Returns:_
 }
 ```
 
-### Operation: remove
+### remove
 
 Remove a resource.
 
@@ -606,11 +606,11 @@ _Returns:_
 }
 ```
 
-### Operation: modify
-
-_Status:_ Not implemented
+### modify
 
 Modify properties of a resource.
+
+_Status:_ Not implemented
 
 _HTTP Method:_ POST
 
@@ -635,7 +635,7 @@ _Returns:_
 }
 ```
 
-### Operation: add_child
+### add_child
 
 Make resource a child of another resource.
 
@@ -661,7 +661,7 @@ _Returns:_
 }
 ```
 
-### Operation: remove_child
+### remove_child
 
 Sever the parent-child relationship between two resources.
 
@@ -686,7 +686,7 @@ _Returns:_
 }
 ```
 
-### Operation: rebalance
+### rebalance
 
 Rebalance a resource hierarchy.
 
@@ -709,7 +709,7 @@ _Returns:_
 }
 ```
 
-### Operation: stat
+### stat
 
 Returns information about a resource.
 
@@ -732,9 +732,9 @@ _Returns:_
 }
 ```
 
-## Rules
+## Rules Operations
 
-### Operation: list_rule_engines
+### list_rule_engines
 
 Lists the available rule engine plugin instances of the connected iRODS server.
 
@@ -764,7 +764,7 @@ _Returns:_
 }
 ```
 
-### Operation: list_delay_rules
+### list_delay_rules
 
 _Maybe this operation should be handled by /query since all this operation does is run GenQuery?_
 
@@ -787,7 +787,7 @@ _Returns:_
 }
 ```
 
-### Operation: execute
+### execute
 
 Executes rule code on the connected iRODS server.
 
@@ -821,9 +821,9 @@ _Returns:_
 }
 ```
 
-## Tickets
+## Tickets Operations
 
-### Operation: create
+### create
 
 Creates a new ticket for a collection or data object.
 
@@ -862,7 +862,7 @@ _Returns:_
 }
 ```
 
-### Operation: remove
+### remove
 
 Removes a ticket.
 
@@ -885,9 +885,9 @@ _Returns:_
 }
 ```
 
-## Users and Groups
+## Users and Groups Operations
 
-### Operation: create_user
+### create_user
 
 Create a new user.
 
@@ -915,7 +915,7 @@ _Returns:_
 }
 ```
 
-### Operation: remove_user
+### remove_user
 
 Remove a user.
 
@@ -940,7 +940,7 @@ _Returns:_
 }
 ```
 
-### Operation: set_password
+### set_password
 
 Change a user's password.
 
@@ -967,7 +967,7 @@ _Returns:_
 }
 ```
 
-### Operation: set_user_type
+### set_user_type
 
 Change a user's type.
 
@@ -994,11 +994,11 @@ _Returns:_
 }
 ```
 
-### Operation: add_user_auth
-
-_Status:_ Not implemented
+### add_user_auth
 
 Add a new form of iRODS authentication for a user.
+
+_Status:_ Not implemented
 
 _HTTP Method:_ POST
 
@@ -1023,11 +1023,11 @@ _Returns:_
 }
 ```
 
-### Operation: remove_user_auth
-
-_Status:_ Not implemented
+### remove_user_auth
 
 Removes a form of iRODS authentication for a user.
+
+_Status:_ Not implemented
 
 _HTTP Method:_ POST
 
@@ -1052,7 +1052,7 @@ _Returns:_
 }
 ```
 
-### Operation: create_group
+### create_group
 
 Create a new group.
 
@@ -1075,7 +1075,7 @@ _Returns:_
 }
 ```
 
-### Operation: remove_group
+### remove_group
 
 Remove a group.
 
@@ -1098,7 +1098,7 @@ _Returns:_
 }
 ```
 
-### Operation: add_to_group
+### add_to_group
 
 Add a user to a group.
 
@@ -1123,7 +1123,7 @@ _Returns:_
 }
 ```
 
-### Operation: remove_from_group
+### remove_from_group
 
 Remove a user from a group.
 
@@ -1148,7 +1148,7 @@ _Returns:_
 }
 ```
 
-### Operation: users
+### users
 
 List all users in the zone.
 
@@ -1178,7 +1178,7 @@ _Returns:_
 }
 ```
 
-### Operation: groups
+### groups
 
 List all groups in the zone.
 
@@ -1208,11 +1208,11 @@ _Returns:_
 }
 ```
 
-### Operation: members
-
-_Status:_: Not implemented
+### members
 
 List all users in a group.
+
+_Status:_: Not implemented
 
 _HTTP Method:_ GET
 
@@ -1246,11 +1246,11 @@ _Returns:_
 }
 ```
 
-### Operation: is_member_of_group
-
-_Status:_ Not implemented
+### is_member_of_group
 
 Returns whether a user is a member of a group.
+
+_Status:_ Not implemented
 
 _HTTP Method:_ GET
 
@@ -1275,7 +1275,7 @@ _Returns:_
 }
 ```
 
-### Operation: stat
+### stat
 
 Returns information about a user or group.
 
@@ -1307,9 +1307,9 @@ _Returns:_
 }
 ```
 
-## Zones
+## Zones Operations
 
-### Operation: report
+### report
 
 Returns information about the iRODS zone.
 
