@@ -518,19 +518,24 @@ _Returns:_
 
 ### execute_genquery
 
-Runs the user provided GenQuery string and returns the results.
+Executes a GenQuery string and returns the results.
 
 _HTTP Method:_ GET
 
 _Parameters:_
 - op
 - query
+- offset
+- count
+- parser
 
 _Command:_
 ```bash
 curl -G -H 'Authorization: Bearer <token>' http://localhost:<port>/irods-http/<version>/query \
     --data-urlencode 'op=execute_genquery' \
-    --data-urlencode "query=select COLL_NAME, DATA_NAME where DATA_REPL_STATUS = '1'"
+    --data-urlencode "query=select COLL_NAME, DATA_NAME where DATA_REPL_STATUS = '1'" \
+    --data-urlencode 'offset=16' \
+    --data-urlencode 'count=32'
 ```
 
 _Returns:_
@@ -547,6 +552,42 @@ _Returns:_
     ]
 }
 ```
+
+### execute_specific_query
+
+Executes a specific query and returns the results.
+
+_HTTP Method:_ GET
+
+_Parameters:_
+- op
+- name
+- args: A comma-separated list of input arguments.
+- args-delimiter: A single character that will be used to split the list of arguments. Defaults to `,`.
+- offset
+- count
+
+_Command:_
+```bash
+curl -G -H 'Authorization: Bearer <token>' http://localhost:<port>/irods-http/<version>/query \
+    --data-urlencode 'op=execute_specific_query' \
+    --data-urlencode 'name=ShowCollAcls' \
+    --data-urlencode 'args=</path/to/collection>'
+```
+
+_Returns:_
+```
+{
+    "irods_response": {
+        "error_code": <integer>
+    },
+    "rows": [
+        [<strings>],
+        ...
+    ]
+}
+```
+
 
 ## Resource Operations
 
