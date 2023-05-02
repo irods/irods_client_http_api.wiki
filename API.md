@@ -190,7 +190,7 @@ _Returns:_
 
 Removes a data object.
 
-The data object will be moved to the trash collection if `no-trash=1` is passed.
+The data object will be permanently deleted if `no-trash=1` is passed.
 
 _HTTP Method:_ POST
 
