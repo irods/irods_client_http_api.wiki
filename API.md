@@ -9,7 +9,7 @@ curl -X POST --user <username>:<password> http://localhost:<port>/irods-http/<ve
 
 _Returns:_ A string representing a bearer token that can be used to carry out operations as the authenticated user.
 
-### Scheme: Open ID Connect (OIDC)
+### Scheme: OpenID Connect (OIDC)
 
 Coming soon ...
 
@@ -33,7 +33,7 @@ curl -H 'Authorization: Bearer <token>' http://localhost:<port>/irods-http/<vers
 ```
 
 _Returns:_
-```json
+```
 {
 }
 ```
@@ -56,7 +56,7 @@ curl -H 'Authorization: Bearer <token>' http://localhost:<port>/irods-http/<vers
 ```
 
 _Returns:_
-```json
+```
 {
 }
 ```
@@ -79,7 +79,7 @@ curl -G -H 'Authorization: Bearer <token>' http://localhost:<port>/irods-http/<v
 ```
 
 _Returns:_
-```json
+```
 {
 }
 ```
@@ -104,7 +104,7 @@ curl -G -H 'Authorization: Bearer <token>' http://localhost:<port>/irods-http/<v
 ```
 
 _Returns:_
-```json
+```
 {
 }
 ```
@@ -131,7 +131,7 @@ curl -H 'Authorization: Bearer <token>' http://localhost:<port>/irods-http/<vers
 ```
 
 _Returns:_
-```json
+```
 {
 }
 ```
@@ -156,7 +156,7 @@ curl -H 'Authorization: Bearer <token>' http://localhost:<port>/irods-http/<vers
 ```
 
 _Returns:_
-```json
+```
 {
 }
 ```
@@ -181,7 +181,7 @@ curl -H 'Authorization: Bearer <token>' http://localhost:<port>/irods-http/<vers
 ```
 
 _Returns:_
-```json
+```
 {
 }
 ```
@@ -208,7 +208,7 @@ curl -H 'Authorization: Bearer <token>' http://localhost:<port>/irods-http/<vers
 ```
 
 _Returns:_
-```json
+```
 {
 }
 ```
@@ -231,7 +231,7 @@ curl -G -H 'Authorization: Bearer <token>' http://localhost:<port>/irods-http/<v
 ```
 
 _Returns:_
-```json
+```
 {
 }
 ```
@@ -258,7 +258,7 @@ curl -H 'Authorization: Bearer <token>' http://localhost:<port>/irods-http/<vers
 ```
 
 _Returns:_
-```json
+```
 {
 }
 ```
@@ -283,7 +283,7 @@ curl -H 'Authorization: Bearer <token>' http://localhost:<port>/irods-http/<vers
 ```
 
 _Returns:_
-```json
+```
 {
 }
 ```
@@ -299,8 +299,8 @@ _Parameters:_
 - lpath
 - src-resource
 - dst-resource
-- src-replica?
-- dst-replica?
+- src-replica-number?
+- dst-replica-number?
 
 _Command:_
 ```bash
@@ -312,7 +312,7 @@ curl -H 'Authorization: Bearer <token>' http://localhost:<port>/irods-http/<vers
 ```
 
 _Returns:_
-```json
+```
 {
 }
 ```
@@ -327,7 +327,7 @@ _Parameters:_
 - op
 - lpath
 - resource
-- replica?
+- replica-number?
 
 _Command:_
 ```bash
@@ -338,14 +338,14 @@ curl -H 'Authorization: Bearer <token>' http://localhost:<port>/irods-http/<vers
 ```
 
 _Returns:_
-```json
+```
 {
 }
 ```
 
 ### read
 
-Returns the contents of a data object.
+Reads bytes from a data object.
 
 _HTTP Method:_ GET
 
@@ -353,7 +353,7 @@ _Parameters:_
 - op
 - lpath
 - resource
-- replica?
+- replica-number?
 - offset
 - count
 
@@ -367,7 +367,7 @@ curl -G -H 'Authorization: Bearer <token>' http://localhost:<port>/irods-http/<v
 ```
 
 _Returns:_
-```json
+```
 {
 }
 ```
@@ -384,7 +384,7 @@ _Parameters:_
 - op
 - lpath
 - resource
-- replica?
+- replica-number?
 - offset
 - count
 - bytes
@@ -401,7 +401,7 @@ curl -G -H 'Authorization: Bearer <token>' http://localhost:<port>/irods-http/<v
 ```
 
 _Returns:_
-```json
+```
 {
 }
 ```
@@ -418,7 +418,7 @@ _Parameters:_
 - op
 - lpath
 - resource
-- replica?
+- replica-number?
 - stream-count
 
 _Command:_
@@ -430,9 +430,9 @@ curl -G -H 'Authorization: Bearer <token>' http://localhost:<port>/irods-http/<v
 ```
 
 _Returns:_
-```json
+```
 {
-    "parallel_write_handle": "<string>"
+    "parallel_write_handle": <string>
 }
 ```
 
@@ -456,7 +456,7 @@ curl -G -H 'Authorization: Bearer <token>' http://localhost:<port>/irods-http/<v
 ```
 
 _Returns:_
-```json
+```
 {
 }
 ```
@@ -473,16 +473,11 @@ curl http://localhost:<port>/irods-http/<version>/info
 ```
 
 _Returns:_
-```json
+```
 {
-    "binary_name": "<string>",
-    "api_version": "<string>",
-    "commit": "<string>",
-    "irods_server": {
-        "host": "<string>",
-        "port": "<integer>",
-        "zone": "<string>"
-    }
+    "binary_name": <string>,
+    "api_version": <string>,
+    "commit": <string>
 }
 ```
 
@@ -494,6 +489,8 @@ Atomically applies several metadata operations in sequence on a single iRODS ent
 
 If an error occurs, all metadata operations are rolled back.
 
+See [rc_atomic_apply_metadata_operations](https://docs.irods.org/4.3.0/doxygen/atomic__apply__metadata__operations_8h.html#a13e3e69c5b21a64b971aeeae82e6629e) for more information.
+
 _HTTP Method:_ POST
 
 _Parameters:_
@@ -503,23 +500,23 @@ _Parameters:_
 _Command:_
 ```bash
 curl -H 'Authorization: Bearer <token>' http://localhost:<port>/irods-http/<version>/metadata \
-    --data-urlencode 'op=atomic_execute' \
+    --data-urlencode 'op=execute' \
     --data-urlencode 'json=<json_input>'
 ```
 
 _Returns:_
-```json
+```
 {
     "irods_response": {
-        "error_code": "<integer>"
+        "error_code": <integer>
     },
-    "info": "<json_object>"
+    "error_info": <json_object>
 }
 ```
 
 ## Query Operations
 
-### query
+### execute_genquery
 
 Runs the user provided GenQuery string and returns the results.
 
@@ -532,12 +529,12 @@ _Parameters:_
 _Command:_
 ```bash
 curl -G -H 'Authorization: Bearer <token>' http://localhost:<port>/irods-http/<version>/query \
-    --data-urlencode 'op=query' \
+    --data-urlencode 'op=execute_genquery' \
     --data-urlencode "query=select COLL_NAME, DATA_NAME where DATA_REPL_STATUS = '1'"
 ```
 
 _Returns:_
-```json
+```
 {
     "irods_response": {
         "error_code": 0
@@ -545,7 +542,7 @@ _Returns:_
     "rows": [
         ["/path/to/collection_1", "data_object_name_1"],
         ["/path/to/collection_2", "data_object_name_2"],
-        ["...", "..."],
+        [                  "...",                "..."],
         ["/path/to/collection_N", "data_object_name_N"]
     ]
 }
@@ -555,7 +552,7 @@ _Returns:_
 
 ### create
 
-Create a new resource.
+Creates a new resource.
 
 _HTTP Method:_ POST
 
@@ -578,14 +575,14 @@ curl -H 'Authorization: Bearer <token>' http://localhost:<port>/irods-http/<vers
 ```
 
 _Returns:_
-```json
+```
 {
 }
 ```
 
 ### remove
 
-Remove a resource.
+Removes a resource.
 
 _HTTP Method:_ POST
 
@@ -601,14 +598,14 @@ curl -H 'Authorization: Bearer <token>' http://localhost:<port>/irods-http/<vers
 ```
 
 _Returns:_
-```json
+```
 {
 }
 ```
 
 ### modify
 
-Modify properties of a resource.
+Modifies properties of a resource.
 
 _Status:_ Not implemented
 
@@ -630,14 +627,14 @@ curl -H 'Authorization: Bearer <token>' http://localhost:<port>/irods-http/<vers
 ```
 
 _Returns:_
-```json
+```
 {
 }
 ```
 
 ### add_child
 
-Make resource a child of another resource.
+Creates a parent-child relationship between two resources.
 
 _HTTP Method:_ POST
 
@@ -656,14 +653,14 @@ curl -H 'Authorization: Bearer <token>' http://localhost:<port>/irods-http/<vers
 ```
 
 _Returns:_
-```json
+```
 {
 }
 ```
 
 ### remove_child
 
-Sever the parent-child relationship between two resources.
+Removes the parent-child relationship between two resources.
 
 _HTTP Method:_ POST
 
@@ -681,14 +678,14 @@ curl -H 'Authorization: Bearer <token>' http://localhost:<port>/irods-http/<vers
 ```
 
 _Returns:_
-```json
+```
 {
 }
 ```
 
 ### rebalance
 
-Rebalance a resource hierarchy.
+Rebalances a resource hierarchy.
 
 _HTTP Method:_ POST
 
@@ -704,7 +701,7 @@ curl -H 'Authorization: Bearer <token>' http://localhost:<port>/irods-http/<vers
 ```
 
 _Returns:_
-```json
+```
 {
 }
 ```
@@ -727,7 +724,7 @@ curl -G -H 'Authorization: Bearer <token>' http://localhost:<port>/irods-http/<v
 ```
 
 _Returns:_
-```json
+```
 {
 }
 ```
@@ -750,10 +747,10 @@ curl -G -H 'Authorization: Bearer <token>' http://localhost:<port>/irods-http/<v
 ```
 
 _Returns:_
-```json
+```
 {
     "irods_response": {
-        "error_code": "<integer>"
+        "error_code": <integer>
     },
     "rule_engine_plugin_instances": [
         "rep-instance-1",
@@ -782,14 +779,14 @@ curl -G -H 'Authorization: Bearer <token>' http://localhost:<port>/irods-http/<v
 ```
 
 _Returns:_
-```json
+```
 {
 }
 ```
 
 ### execute
 
-Executes rule code on the connected iRODS server.
+Executes rule code.
 
 _HTTP Method:_ POST
 
@@ -807,17 +804,8 @@ curl -H 'Authorization: Bearer <token>' http://localhost:<port>/irods-http/<vers
 ```
 
 _Returns:_
-```json
+```
 {
-    "irods_response": {
-        "error_code": "<integer>"
-    },
-    "rule_engine_plugin_instances": [
-        "rep-instance-1",
-        "rep-instance-2",
-        "...",
-        "rep-instance-N"
-    ]
 }
 ```
 
@@ -845,7 +833,7 @@ _Command:_
 ```bash
 curl -H 'Authorization: Bearer <token>' http://localhost:<port>/irods-http/<version>/tickets \
     --data-urlencode 'op=create' \
-    --data-urlencode 'lpath=</path/to/data_object>' \
+    --data-urlencode 'lpath=</path/to/collection_or_data_object>' \
     --data-urlencode 'type=<string>' \
     --data-urlencode 'use-count=<integer>' \
     --data-urlencode 'write-data-object-count=<integer>' \
@@ -857,7 +845,7 @@ curl -H 'Authorization: Bearer <token>' http://localhost:<port>/irods-http/<vers
 ```
 
 _Returns:_
-```json
+```
 {
 }
 ```
@@ -880,7 +868,7 @@ curl -H 'Authorization: Bearer <token>' http://localhost:<port>/irods-http/<vers
 ```
 
 _Returns:_
-```json
+```
 {
 }
 ```
@@ -889,7 +877,7 @@ _Returns:_
 
 ### create_user
 
-Create a new user.
+Creates a new user.
 
 _HTTP Method:_ POST
 
@@ -910,14 +898,14 @@ curl -H 'Authorization: Bearer <token>' http://localhost:<port>/irods-http/<vers
 ```
 
 _Returns:_
-```json
+```
 {
 }
 ```
 
 ### remove_user
 
-Remove a user.
+Removes a user.
 
 _HTTP Method:_ POST
 
@@ -935,14 +923,16 @@ curl -H 'Authorization: Bearer <token>' http://localhost:<port>/irods-http/<vers
 ```
 
 _Returns:_
-```json
+```
 {
 }
 ```
 
 ### set_password
 
-Change a user's password.
+Changes a user's password.
+
+_Status:_ Not implemented
 
 _HTTP Method:_ POST
 
@@ -962,14 +952,16 @@ curl -H 'Authorization: Bearer <token>' http://localhost:<port>/irods-http/<vers
 ```
 
 _Returns:_
-```json
+```
 {
 }
 ```
 
 ### set_user_type
 
-Change a user's type.
+Changes a user's type.
+
+_Status:_ Not implemented
 
 _HTTP Method:_ POST
 
@@ -989,14 +981,14 @@ curl -H 'Authorization: Bearer <token>' http://localhost:<port>/irods-http/<vers
 ```
 
 _Returns:_
-```json
+```
 {
 }
 ```
 
 ### add_user_auth
 
-Add a new form of iRODS authentication for a user.
+Adds a new form of iRODS authentication for a user.
 
 _Status:_ Not implemented
 
@@ -1018,7 +1010,7 @@ curl -H 'Authorization: Bearer <token>' http://localhost:<port>/irods-http/<vers
 ```
 
 _Returns:_
-```json
+```
 {
 }
 ```
@@ -1047,14 +1039,14 @@ curl -H 'Authorization: Bearer <token>' http://localhost:<port>/irods-http/<vers
 ```
 
 _Returns:_
-```json
+```
 {
 }
 ```
 
 ### create_group
 
-Create a new group.
+Creates a new group.
 
 _HTTP Method:_ POST
 
@@ -1070,14 +1062,14 @@ curl -H 'Authorization: Bearer <token>' http://localhost:<port>/irods-http/<vers
 ```
 
 _Returns:_
-```json
+```
 {
 }
 ```
 
 ### remove_group
 
-Remove a group.
+Removes a group.
 
 _HTTP Method:_ POST
 
@@ -1093,14 +1085,14 @@ curl -H 'Authorization: Bearer <token>' http://localhost:<port>/irods-http/<vers
 ```
 
 _Returns:_
-```json
+```
 {
 }
 ```
 
 ### add_to_group
 
-Add a user to a group.
+Adds a user to a group.
 
 _HTTP Method:_ POST
 
@@ -1118,14 +1110,14 @@ curl -H 'Authorization: Bearer <token>' http://localhost:<port>/irods-http/<vers
 ```
 
 _Returns:_
-```json
+```
 {
 }
 ```
 
 ### remove_from_group
 
-Remove a user from a group.
+Removes a user from a group.
 
 _HTTP Method:_ POST
 
@@ -1143,14 +1135,14 @@ curl -H 'Authorization: Bearer <token>' http://localhost:<port>/irods-http/<vers
 ```
 
 _Returns:_
-```json
+```
 {
 }
 ```
 
 ### users
 
-List all users in the zone.
+Lists all users in the zone.
 
 _HTTP Method:_ GET
 
@@ -1164,15 +1156,15 @@ curl -G -H 'Authorization: Bearer <token>' http://localhost:<port>/irods-http/<v
 ```
 
 _Returns:_
-```json
+```
 {
     "irods_response": {
-        "error_code": 0
+        "error_code": <integer>
     },
     "users": [
         {
-            "name": "alice",
-            "zone": "tempZone"
+            "name": <string>,
+            "zone": <string>
         }
     ]
 }
@@ -1180,7 +1172,7 @@ _Returns:_
 
 ### groups
 
-List all groups in the zone.
+Lists all groups in the zone.
 
 _HTTP Method:_ GET
 
@@ -1194,25 +1186,22 @@ curl -G -H 'Authorization: Bearer <token>' http://localhost:<port>/irods-http/<v
 ```
 
 _Returns:_
-```json
+```
 {
     "irods_response": {
-        "error_code": 0
+        "error_code": <integer>
     },
     "users": [
-        "group1",
-        "group2",
-        "...",
-        "groupN"
+        <strings>
     ]
 }
 ```
 
 ### members
 
-List all users in a group.
+Lists all users in a group.
 
-_Status:_: Not implemented
+_Status:_ Not implemented
 
 _HTTP Method:_ GET
 
@@ -1325,7 +1314,7 @@ curl -G -H 'Authorization: Bearer <token>' http://localhost:<port>/irods-http/<v
 ```
 
 _Returns:_
-```json
+```
 {
 }
 ```
