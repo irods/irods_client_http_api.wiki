@@ -34,9 +34,9 @@ _Keep in mind that the comments are there for explanatory purposes and MUST NOT 
             // The maximum size allowed for the body of a response.
             "max_wbuffer_size_in_bytes": 8388608,
 
-            // The amount of time allowed to service all requests. If the timeout
+            // The amount of time allowed to service a request. If the timeout
             // is exceeded, the client's connection is terminated immediately.
-            "connection_timeout_in_seconds": 30
+            "timeout_in_seconds": 30
         },
 
         // Defines options that affect tasks running in the background.
