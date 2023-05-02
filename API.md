@@ -13,7 +13,7 @@ _Returns:_ A string representing a bearer token that can be used to carry out op
 
 Coming soon ...
 
-## Collections Operations
+## Collection Operations
 
 ### create
 
@@ -161,7 +161,7 @@ _Returns:_
 }
 ```
 
-## Data Objects Operations
+## Data Object Operations
 
 ### touch
 
@@ -551,7 +551,7 @@ _Returns:_
 }
 ```
 
-## Resources Operations
+## Resource Operations
 
 ### create
 
@@ -732,7 +732,7 @@ _Returns:_
 }
 ```
 
-## Rules Operations
+## Rule Operations
 
 ### list_rule_engines
 
@@ -821,7 +821,7 @@ _Returns:_
 }
 ```
 
-## Tickets Operations
+## Ticket Operations
 
 ### create
 
@@ -885,7 +885,7 @@ _Returns:_
 }
 ```
 
-## Users and Groups Operations
+## User and Group Operations
 
 ### create_user
 
@@ -1307,7 +1307,7 @@ _Returns:_
 }
 ```
 
-## Zones Operations
+## Zone Operations
 
 ### report
 
