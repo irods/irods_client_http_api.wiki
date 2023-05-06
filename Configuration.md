@@ -73,10 +73,10 @@ _Keep in mind that the comments are there for explanatory purposes and MUST NOT 
         },
 
         // The buffer size used for read operations.
-        "rbuffer_size_in_bytes": 8192,
+        "max_rbuffer_size_in_bytes": 8192,
 
         // The buffer size used for write operations.
-        "wbuffer_size_in_bytes": 8192
+        "max_wbuffer_size_in_bytes": 8192
     }
 }
 ```
