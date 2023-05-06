@@ -73,9 +73,13 @@ _Keep in mind that the comments are there for explanatory purposes and MUST NOT 
         },
 
         // The buffer size used for read operations.
+        // Clients are not allowed to read more bytes than this value in
+        // one API call.
         "max_rbuffer_size_in_bytes": 8192,
 
         // The buffer size used for write operations.
+        // Clients are not allowed to write more bytes than this value in
+        // one API call.
         "max_wbuffer_size_in_bytes": 8192
     }
 }
