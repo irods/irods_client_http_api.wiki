@@ -40,13 +40,7 @@ _Keep in mind that the comments are there for explanatory purposes and MUST NOT 
         // These options are primarily related to long-running tasks.
         "background_io": {
             // The number of threads dedicated to background I/O.
-            "threads": 3,
-
-            // The buffer size used for read operations.
-            "rbuffer_size_in_bytes": 8192,
-
-            // The buffer size used for write operations.
-            "wbuffer_size_in_bytes": 8192
+            "threads": 3
         }
     }
 
@@ -76,7 +70,13 @@ _Keep in mind that the comments are there for explanatory purposes and MUST NOT 
             // The amount of time that must pass before a connection is
             // renewed (i.e. replaced).
             "refresh_timeout_in_seconds": 600
-        }
+        },
+
+        // The buffer size used for read operations.
+        "rbuffer_size_in_bytes": 8192,
+
+        // The buffer size used for write operations.
+        "wbuffer_size_in_bytes": 8192
     }
 }
 ```
