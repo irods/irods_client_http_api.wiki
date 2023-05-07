@@ -197,6 +197,7 @@ _HTTP Method:_ POST
 _Parameters:_
 - op
 - lpath
+- unregister
 - no-trash (default: 0)
 
 _Command:_
