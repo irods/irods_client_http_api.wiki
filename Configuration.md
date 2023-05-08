@@ -90,7 +90,13 @@ _Keep in mind that the comments are there for explanatory purposes and MUST NOT 
         // The buffer size used for write operations.
         // Clients are not allowed to write more bytes than this value in
         // one API call.
-        "max_wbuffer_size_in_bytes": 8192
+        "max_wbuffer_size_in_bytes": 8192,
+
+        // The number of rows that can be returned by a GenQuery or Specific
+        // query. If the client specifies a number greater than the value
+        // defined here, it will be clamped to this value. If the client does
+        // not specify a value, it will be defaulted to this value.
+        "max_number_of_rows_per_catalog_query": 15
     }
 }
 ```
