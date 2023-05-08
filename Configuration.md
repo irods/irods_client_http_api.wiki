@@ -21,6 +21,12 @@ _Keep in mind that the comments are there for explanatory purposes and MUST NOT 
         // The minimum log level needed before logging activity.
         "log_level": "warn",
 
+        "authentication": {
+            "basic": {
+                "timeout_in_seconds": 3600
+            }
+        },
+
         // Defines options that affect how client requests are handled.
         "requests": {
             // The number of threads dedicated to servicing client requests.
