@@ -21,8 +21,12 @@ _Keep in mind that the comments are there for explanatory purposes and MUST NOT 
         // The minimum log level needed before logging activity.
         "log_level": "warn",
 
+        // Defines options that affect various authentication schemes.
         "authentication": {
+            // Defines options for the "Basic" authentication scheme.
             "basic": {
+                // The amount of time before a user's "Basic" authentication
+                // token expires.
                 "timeout_in_seconds": 3600
             }
         },
